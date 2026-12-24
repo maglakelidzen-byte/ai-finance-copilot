@@ -18,12 +18,22 @@ jobs:
       name: github-pages
     steps:
       - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: unzip -o ai-finance-copilot-submission.zip -d extracted
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/finance.test.mjs
+
+      - name: Run financial tests
+        run: node --test extracted/tests/finance.test.mjs
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
-      - uses: actions/deploy-pages@v4
+          path: extracted/dist
+
+      - name: Deploy
+        uses: actions/deploy-pages@v4
